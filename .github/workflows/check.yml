@@ -1,0 +1,32 @@
+name: check
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  tables:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: .node-version
+      # Postgres 17 is installed from the PostgreSQL package archive; each run starts a throwaway server.
+      - name: Postgres 17
+        run: sudo apt-get install -y postgresql-common && sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y && sudo apt-get install -y postgresql-17
+      - name: Clean install and types
+        run: npm ci --ignore-scripts && npm run typecheck
+      - name: Tests
+        run: npm test
+      - name: The committed output is what the generator gives
+        run: npm run generate:check

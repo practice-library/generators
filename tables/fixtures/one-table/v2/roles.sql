@@ -1,0 +1,27 @@
+-- The roles of the set, from erd/lock/generated/roles.sql at 2491490c, as plain lines. They belong to the server: load them first, once.
+create role app nosuperuser nocreatedb nocreaterole noreplication nobypassrls;
+create role gate nosuperuser nocreatedb nocreaterole noreplication nobypassrls;
+create role worker nosuperuser nocreatedb nocreaterole noreplication nobypassrls;
+create role publisher nosuperuser nocreatedb nocreaterole noreplication nobypassrls;
+create role system nosuperuser nocreatedb nocreaterole noreplication nobypassrls;
+create role platform nosuperuser nocreatedb nocreaterole noreplication nobypassrls;
+create role app_login nosuperuser nocreatedb nocreaterole noreplication nobypassrls;
+create role books_writer nosuperuser nocreatedb nocreaterole noreplication nobypassrls;
+create role trust_writer nosuperuser nocreatedb nocreaterole noreplication nobypassrls;
+create role lot_corrector nosuperuser nocreatedb nocreaterole noreplication nobypassrls;
+create role paper_writer nosuperuser nocreatedb nocreaterole noreplication nobypassrls;
+create role seal_opener nosuperuser nocreatedb nocreaterole noreplication nobypassrls;
+create role paper_opener nosuperuser nocreatedb nocreaterole noreplication nobypassrls;
+create role logged_reader nosuperuser nocreatedb nocreaterole noreplication nobypassrls;
+create role entitlement_award nosuperuser nocreatedb nocreaterole noreplication nobypassrls;
+create role entitlement_stop nosuperuser nocreatedb nocreaterole noreplication nobypassrls;
+create role set_owner nosuperuser nocreatedb nocreaterole noreplication nobypassrls;
+grant app to books_writer;
+grant app to trust_writer;
+grant app to lot_corrector;
+grant app to paper_writer;
+grant app to logged_reader;
+grant app to paper_opener;
+grant app to seal_opener;
+grant paper_writer to paper_opener;
+grant gate to set_owner with inherit true;
