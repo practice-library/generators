@@ -6,5 +6,5 @@
 
 BEGIN;
 SET LOCAL search_path = pg_catalog;
-ALTER TABLE "catalogue"."nic_code" ADD COLUMN "retired_on" date;
+ALTER TABLE "library"."shelf" ADD COLUMN "closed_on" date;
 COMMIT;

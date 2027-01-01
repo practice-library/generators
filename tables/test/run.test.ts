@@ -29,7 +29,7 @@ test("a stopped run removes its server and its folder", async () => {
 });
 
 test("SQL that does not load is exit 1, and nothing is written", async () => {
-  appendFileSync(join(base, "v2/sql/catalogue/tables/nic_code.sql"), "\nalter table catalogue.nowhere add column a int;\n");
+  appendFileSync(join(base, "v2/sql/library/tables/shelf.sql"), "\nalter table library.nowhere add column a int;\n");
   const out = join(base, "broken");
   const { code, stderr } = await generate(callFor(base, "v2", "none", out), tmp);
   assert.equal(code, 1);

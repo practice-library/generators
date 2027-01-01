@@ -23,7 +23,7 @@ test("the same input gives the same bytes twice, and they are the bytes of the t
   const end = sql.indexOf("\n");
   assert.equal(sql.slice(0, end), `-- ${header}`);
   // The sha256 of the output of pg-delta itself on this input, from a run made without this wrapper.
-  assert.equal(sha(sql.slice(end + 1)), "0ce344243dd24bc5e9100a89bcbfb6b9bb33ab6719757a4f561c49d31cf8ef75");
+  assert.equal(sha(sql.slice(end + 1)), "b7569b17820b00730654ce7b7a8affcd2af91c80cd80888f7e150732373456d1");
   assert.equal(readFileSync(join(outs[0]!, "GENERATED"), "utf8"), `${header}\n${sha(sql)}  tables.sql\n`);
   assert.deepEqual(left(), []);
 });
