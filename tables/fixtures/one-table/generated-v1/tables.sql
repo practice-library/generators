@@ -6,11 +6,11 @@
 
 BEGIN;
 SET LOCAL search_path = pg_catalog;
-CREATE SCHEMA "catalogue" AUTHORIZATION "set_owner";
-CREATE TABLE "catalogue"."nic_code" ("edition" text NOT NULL, "leaf" text NOT NULL, "wording" text NOT NULL, "parent_leaf" text, CONSTRAINT "ck_nic_code_b8e32c80" CHECK ((parent_leaf <> leaf)), CONSTRAINT "nic_code_pkey" PRIMARY KEY (edition, leaf));
-ALTER TABLE "catalogue"."nic_code" OWNER TO "set_owner";
-ALTER TABLE "catalogue"."nic_code" ADD CONSTRAINT "nic_code_edition_parent_leaf_fkey" FOREIGN KEY (edition, parent_leaf) REFERENCES catalogue.nic_code(edition, leaf) DEFERRABLE INITIALLY DEFERRED;
-GRANT USAGE ON SCHEMA "catalogue" TO "app_login", "app", "books_writer", "entitlement_award", "entitlement_stop", "gate", "logged_reader", "platform", "publisher", "system", "trust_writer", "worker";
-GRANT SELECT ON TABLE "catalogue"."nic_code" TO "app", "platform";
-GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE "catalogue"."nic_code" TO "publisher";
+CREATE SCHEMA "library" AUTHORIZATION "shelf_owner";
+CREATE TABLE "library"."shelf" ("series" text NOT NULL, "code" text NOT NULL, "label" text NOT NULL, "parent_code" text, CONSTRAINT "ck_shelf_parent" CHECK ((parent_code <> code)), CONSTRAINT "shelf_pkey" PRIMARY KEY (series, code));
+ALTER TABLE "library"."shelf" OWNER TO "shelf_owner";
+ALTER TABLE "library"."shelf" ADD CONSTRAINT "shelf_series_parent_code_fkey" FOREIGN KEY (series, parent_code) REFERENCES library.shelf(series, code) DEFERRABLE INITIALLY DEFERRED;
+GRANT USAGE ON SCHEMA "library" TO "editor", "reader";
+GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE "library"."shelf" TO "editor";
+GRANT SELECT ON TABLE "library"."shelf" TO "reader";
 COMMIT;
